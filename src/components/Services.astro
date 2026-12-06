@@ -1,0 +1,543 @@
+
+---
+const groups = [
+  {
+    id: "civil",
+    number: "01",
+    title: "Civil & Interior Works",
+    category: "CIVIL / INTERIOR",
+    image: "/images/services/civil-interior.jpg",
+    imageAlt: "Commercial interior finishing and painting work",
+    services: [
+      "Civil works",
+      "Painting works",
+      "Wood, ceiling & partition works",
+      "Glass door works"
+    ],
+    summary: "Civil and interior work services listed in the Sri Balaji Supplies & Services brochure."
+  },
+  {
+    id: "mechanical",
+    number: "02",
+    title: "Mechanical & Fabrication",
+    category: "MECHANICAL / FABRICATION",
+    image: "/images/services/mechanical-fabrication.jpg",
+    imageAlt: "Industrial metal fabrication and workshop activities",
+    services: [
+      "Mechanical & fabrication works",
+      "Compressor servicing"
+    ],
+    summary: "Mechanical, fabrication and compressor servicing work listed in the company service portfolio."
+  },
+  {
+    id: "electrical",
+    number: "03",
+    title: "Electrical & Plumbing",
+    category: "ELECTRICAL / PLUMBING",
+    image: "/images/services/electrical-plumbing.jpg",
+    imageAlt: "Technician working on an industrial electrical control panel",
+    services: [
+      "Electrical works",
+      "Plumbing works"
+    ],
+    summary: "Electrical and plumbing services listed in the Sri Balaji Supplies & Services brochure."
+  },
+  {
+    id: "facility",
+    number: "04",
+    title: "Facility & Plant Maintenance",
+    category: "FACILITY / PLANT",
+    image: "/images/services/facility-maintenance.jpg",
+    imageAlt: "Industrial HVAC and facility maintenance equipment",
+    services: [
+      "AHU maintenance",
+      "Treatment plants maintenance"
+    ],
+    summary: "Facility and plant maintenance services listed in the company service portfolio."
+  },
+];
+---
+
+<section class="services" id="services">
+  <div class="services-container">
+
+    <div class="services-heading">
+      <div>
+        <p class="eyebrow">OUR SERVICE PORTFOLIO</p>
+        <h2>
+          Four areas of service.<br />
+          <span>One point of contact.</span>
+        </h2>
+      </div>
+
+      <p class="heading-copy">
+        Explore the service categories featured in our brochure.
+        Select a category to see the listed services and send an enquiry.
+      </p>
+    </div>
+
+    <div class="service-grid">
+      {groups.map((group) => (
+        <>
+          <article class="service-card">
+
+            <button
+              class="card-image-button"
+              type="button"
+              data-open={group.id}
+              aria-label={`View ${group.title} details`}
+            >
+              <img
+                src={group.image}
+                alt={group.imageAlt}
+                loading="lazy"
+                decoding="async"
+              />
+
+              <span class="image-index">
+                {group.number} / 04
+              </span>
+
+              <span class="image-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </button>
+
+            <div class="card-body">
+              <p class="card-category">{group.category}</p>
+
+              <h3>{group.title}</h3>
+
+              <ul>
+                {group.services.map((service) => (
+                  <li>{service}</li>
+                ))}
+              </ul>
+
+              <button
+                class="details-link"
+                type="button"
+                data-open={group.id}
+              >
+                Explore service details
+                <span>↗</span>
+              </button>
+            </div>
+          </article>
+
+          <dialog
+            class="service-dialog"
+            id={`details-${group.id}`}
+            aria-labelledby={`title-${group.id}`}
+          >
+            <div class="dialog-image">
+              <img
+                src={group.image}
+                alt={group.imageAlt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="dialog-body">
+              <div class="dialog-top">
+                <span>{group.category}</span>
+
+                <button
+                  type="button"
+                  data-close
+                  aria-label="Close details"
+                >
+                  ×
+                </button>
+              </div>
+
+              <p class="dialog-index">
+                {group.number} / SERVICE CATEGORY
+              </p>
+
+              <h2 id={`title-${group.id}`}>
+                {group.title}
+              </h2>
+
+              <p class="dialog-summary">
+                {group.summary}
+              </p>
+
+              <h3>Services listed</h3>
+
+              <ul>
+                {group.services.map((service) => (
+                  <li>{service}</li>
+                ))}
+              </ul>
+
+              <a
+                class="dialog-cta"
+                href={`/?service=${encodeURIComponent(group.title)}#enquiry`}
+              >
+                Enquire about this category
+                <span>↗</span>
+              </a>
+            </div>
+          </dialog>
+        </>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Open service detail popup
+  document.querySelectorAll<HTMLButtonElement>("[data-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.open;
+      const dialog = id
+        ? document.getElementById(`details-${id}`)
+        : null;
+
+      if (dialog instanceof HTMLDialogElement) {
+        dialog.showModal();
+      }
+    });
+  });
+
+  // Close popup using close button
+  document.querySelectorAll<HTMLDialogElement>(".service-dialog").forEach((dialog) => {
+    dialog.querySelector("[data-close]")?.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    // Close popup when clicking outside its content
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+</script>
+
+<style>
+  .services {
+    background: #f5f3ee;
+    padding: 100px 0;
+  }
+
+  .services-container {
+    width: min(1200px, calc(100% - 48px));
+    margin: auto;
+  }
+
+  .eyebrow {
+    color: #9a7743;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin: 0 0 17px;
+  }
+
+  .services-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 50px;
+    margin-bottom: 42px;
+  }
+
+  .services-heading h2 {
+    color: #101f32;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    margin: 0;
+  }
+
+  .services-heading h2 span {
+    color: #9b7b4b;
+  }
+
+  .heading-copy {
+    max-width: 360px;
+    color: #657386;
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0 0 5px;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: white;
+    min-width: 0;
+  }
+
+  .card-image-button {
+    width: 100%;
+    height: 245px;
+    padding: 0;
+    border: 0;
+    background: #d8dde1;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .card-image-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .service-card:hover .card-image-button img {
+    transform: scale(1.035);
+  }
+
+  .card-image-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      rgba(9, 24, 39, 0.45),
+      transparent 55%
+    );
+  }
+
+  .image-index {
+    position: absolute;
+    z-index: 1;
+    left: 22px;
+    bottom: 18px;
+    color: white;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .image-arrow {
+    position: absolute;
+    z-index: 1;
+    right: 18px;
+    bottom: 13px;
+    color: white;
+    font-size: 23px;
+  }
+
+  .card-body {
+    padding: 25px 28px 28px;
+    border-top: 2px solid #c6a46a;
+    background: #f4f5f7;
+  }
+
+  .card-category {
+    color: #9b7b4b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 0 0 10px;
+  }
+
+  .card-body h3 {
+    color: #101f32;
+    font-size: 23px;
+    line-height: 1.2;
+    margin: 0 0 13px;
+    letter-spacing: -0.5px;
+  }
+
+  .card-body ul,
+  .dialog-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 14px;
+  }
+
+  .card-body li,
+  .dialog-body li {
+    color: #647284;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .card-body li::before,
+  .dialog-body li::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin: 0 9px 2px 0;
+    background: #c6a46a;
+  }
+
+  .details-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 23px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #9a7743;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .service-dialog {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: min(780px, calc(100vw - 28px));
+    max-height: calc(100vh - 28px);
+    overflow: auto;
+    color: #101f32;
+    box-shadow: 0 24px 90px rgba(0, 0, 0, 0.3);
+  }
+
+  .service-dialog::backdrop {
+    background: rgba(7, 18, 30, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-image {
+    height: 240px;
+    overflow: hidden;
+  }
+
+  .dialog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .dialog-body {
+    padding: 30px 36px 36px;
+  }
+
+  .dialog-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #9a7743;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .dialog-top button {
+    border: 1px solid #dce1e5;
+    background: white;
+    width: 35px;
+    height: 35px;
+    font-size: 24px;
+    color: #101f32;
+    cursor: pointer;
+  }
+
+  .dialog-index {
+    color: #9a7743;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin: 25px 0 8px;
+  }
+
+  .dialog-body h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin: 0 0 10px;
+    letter-spacing: -1px;
+  }
+
+  .dialog-summary {
+    color: #657386;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 580px;
+  }
+
+  .dialog-body h3 {
+    font-size: 13px;
+    margin: 24px 0 13px;
+  }
+
+  .dialog-cta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding: 16px 18px;
+    background: #101f32;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .dialog-cta:hover {
+    background: #263a4e;
+  }
+
+  @media (max-width: 700px) {
+    .services {
+      padding: 70px 0;
+    }
+
+    .services-heading {
+      display: block;
+    }
+
+    .heading-copy {
+      margin-top: 18px;
+    }
+
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card-image-button {
+      height: 220px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .services-container {
+      width: calc(100% - 32px);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .card-body ul,
+    .dialog-body ul {
+      grid-template-columns: 1fr;
+    }
+
+    .dialog-body {
+      padding: 23px;
+    }
+
+    .dialog-image {
+      height: 180px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-image-button img {
+      transition: none;
+    }
+  }
+</style>

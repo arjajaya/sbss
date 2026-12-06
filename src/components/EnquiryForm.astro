@@ -1,0 +1,99 @@
+---
+const services = [
+  "Civil & Interior Works",
+  "Mechanical & Fabrication",
+  "Electrical & Plumbing",
+  "Facility & Plant Maintenance",
+  "Civil works",
+  "Painting works",
+  "Wood, ceiling & partition works",
+  "Glass door works",
+  "Mechanical & fabrication works",
+  "Compressor servicing",
+  "Electrical works",
+  "Plumbing works",
+  "AHU maintenance",
+  "Treatment plants maintenance",
+  "General enquiry",
+];
+---
+<section class="enquiry" id="enquiry">
+  <div class="enquiry-container">
+    <div class="enquiry-copy">
+      <p class="eyebrow">LET'S DISCUSS YOUR REQUIREMENTS</p>
+      <h2>Tell us what you<br /><span>need support with.</span></h2>
+      <p class="enquiry-lead">Share your contact details and requirement. You can also call or WhatsApp our team directly.</p>
+      <div class="contact-block">
+        <span>PHONE</span><a href="tel:+919396638499">+91 93966 38499</a>
+      </div>
+      <div class="contact-block">
+        <span>PROJECT DIRECTOR</span><a href="tel:+917997504504">Thushar Kunkupudi: +91 79975 04504</a>
+      </div>
+      <div class="contact-block">
+        <span>EMAIL</span><a href="mailto:Balajiarja3@gmail.com">Balajiarja3@gmail.com</a>
+      </div>
+      <div class="contact-block">
+        <span>REGISTERED ADDRESS</span>
+        <p>4-2/81/PH/G-11, Aditya Gardens, Pragathi Nagar Road, Pragathi Nagar, Hyderabad, Medchal Malkajgiri, Telangana – 500090</p>
+      </div>
+    </div>
+
+    <form class="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="subject" value="Website enquiry - Sri Balaji Supplies & Services" />
+      <input type="hidden" name="from_name" value="Sri Balaji Supplies & Services Website" />
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="botcheck" />
+      <div class="form-heading"><span>ENQUIRY FORM</span><p>Fields marked * are required.</p></div>
+      <div class="form-grid">
+        <label>Your name *<input name="name" type="text" placeholder="Full name" required /></label>
+        <label>Company name<input name="company" type="text" placeholder="Company name" /></label>
+        <label>Phone number *<input name="phone" type="tel" inputmode="tel" placeholder="+91" required /></label>
+        <label>Email address *<input name="email" type="email" placeholder="name@company.com" required /></label>
+        <label class="full">Service required *
+          <select name="service" id="service-select" required>
+            <option value="">Select a service</option>
+            {services.map((service) => <option value={service}>{service}</option>)}
+          </select>
+        </label>
+        <label class="full">Site location<input name="site_location" type="text" placeholder="Project / site location" /></label>
+        <label class="full">Requirement details *<textarea name="message" rows="4" placeholder="Tell us briefly about your requirement..." required></textarea></label>
+      </div>
+      <button type="submit">Submit enquiry <span>↗</span></button>
+      <small>Your details will be used to respond to this enquiry.</small>
+    </form>
+  </div>
+</section>
+<script>
+  const selected = new URLSearchParams(window.location.search).get("service");
+  const select = document.querySelector<HTMLSelectElement>("#service-select");
+  if (selected && select) {
+    const option = Array.from(select.options).find((item) => item.value === selected);
+    if (option) select.value = selected;
+  }
+</script>
+<style>
+  .enquiry { background:#101f32; color:white; padding:100px 0; }
+  .enquiry-container { width:min(1200px,calc(100% - 48px)); margin:auto; display:grid; grid-template-columns:.85fr 1.15fr; gap:75px; align-items:start; }
+  .eyebrow { color:#c6a46a; font-size:10px; letter-spacing:1.8px; font-weight:800; }
+  .enquiry-copy h2 { font-size:clamp(36px,4.5vw,55px); line-height:1.08; letter-spacing:-.05em; margin:22px 0; }
+  .enquiry-copy h2 span { color:#c6a46a; }
+  .enquiry-lead { color:#c5ced7; font-size:13px; line-height:1.9; max-width:400px; margin-bottom:38px; }
+  .contact-block { border-top:1px solid #405165; padding:17px 0; display:flex; flex-direction:column; gap:8px; }
+  .contact-block span { color:#c6a46a; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+  .contact-block a,.contact-block p { color:#f1f3f5; font-size:12px; line-height:1.8; margin:0; overflow-wrap:anywhere; }
+  .enquiry-form { background:#fff; color:#101f32; padding:34px; }
+  .form-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #e5e8eb; padding-bottom:16px; margin-bottom:22px; }
+  .form-heading span { font-size:11px; font-weight:800; letter-spacing:1.4px; }
+  .form-heading p { color:#84909c; font-size:10px; margin:0; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px 14px; }
+  .form-grid label { display:flex; flex-direction:column; gap:8px; color:#33465a; font-size:10px; font-weight:700; }
+  .form-grid .full { grid-column:1/-1; }
+  .form-grid input,.form-grid select,.form-grid textarea { width:100%; border:1px solid #dce2e7; background:#fff; border-radius:0; padding:13px; color:#17283a; font-size:12px; outline:none; }
+  .form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus { border-color:#b28e55; box-shadow:0 0 0 2px rgba(198,164,106,.15); }
+  .form-grid textarea { resize:vertical; }
+  .enquiry-form button { width:100%; border:0; margin-top:22px; padding:16px 18px; background:#c6a46a; color:#101f32; font-size:11px; font-weight:800; text-align:left; display:flex; justify-content:space-between; cursor:pointer; }
+  .enquiry-form small { display:block; color:#8994a0; font-size:9px; margin-top:13px; }
+  .botcheck { position:absolute; left:-9999px; }
+  @media(max-width:800px) { .enquiry {padding:72px 0;} .enquiry-container {grid-template-columns:1fr; gap:35px;} }
+  @media(max-width:480px) { .enquiry-container {width:calc(100% - 32px);} .enquiry-form {padding:23px 18px;} .form-grid {grid-template-columns:1fr;} .form-grid .full {grid-column:auto;} .form-heading {align-items:flex-start; flex-direction:column;} }
+</style>
