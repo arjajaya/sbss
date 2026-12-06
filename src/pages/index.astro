@@ -1,0 +1,679 @@
+
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Services from "../components/Services.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+
+<MainLayout
+  title="Sri Balaji Supplies & Services | Engineering & Facility Services, Hyderabad"
+  description="Sri Balaji Supplies & Services provides civil and interior works, mechanical and fabrication, electrical and plumbing, and facility and plant maintenance services in Hyderabad, Telangana."
+>
+  <SiteHeader />
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image-grid" aria-hidden="true">
+        <div class="hero-image hero-image-main"></div>
+        <div class="hero-image hero-image-side hero-image-fabrication"></div>
+        <div class="hero-image hero-image-side hero-image-facility"></div>
+      </div>
+
+      <div class="hero-shade"></div>
+
+      <div class="container hero-content">
+        <div class="hero-kicker">
+          <span class="kicker-line"></span>
+          ENGINEERING / MAINTENANCE / RELIABILITY
+        </div>
+
+        <h1>
+          Engineering.<br />
+          <span>Maintenance.</span><br />
+          Reliability.
+        </h1>
+
+        <p class="hero-tagline">
+          Your Trusted Partner in Engineering &amp; Facility Services.
+        </p>
+
+        <p class="hero-description">
+          Integrated services for commercial, industrial and infrastructure needs.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-gold" href="#services">
+            Explore our services <span>↗</span>
+          </a>
+
+          <a class="button button-ghost" href="#enquiry">
+            Discuss a requirement
+          </a>
+        </div>
+
+        <div class="hero-location">
+          <span>HYDERABAD, TELANGANA</span>
+          <span class="hero-location-rule"></span>
+          <span>ENGINEERING &amp; FACILITY SERVICES</span>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#about" aria-label="Scroll to about section">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <section class="intro section-pad" id="about">
+      <div class="container intro-grid">
+        <div>
+          <p class="eyebrow">SRI BALAJI SUPPLIES &amp; SERVICES</p>
+          <h2>Integrated services for the places where business happens.</h2>
+        </div>
+
+        <div class="intro-copy">
+          <p>
+            Sri Balaji Supplies &amp; Services brings together engineering,
+            interior, electrical, plumbing and facility maintenance services
+            under one service portfolio.
+          </p>
+
+          <p>
+            Our brochure identifies four service areas: Civil &amp; Interior
+            Works, Mechanical &amp; Fabrication, Electrical &amp; Plumbing,
+            and Facility &amp; Plant Maintenance.
+          </p>
+
+          <a class="text-link" href="#services">
+            Explore the service portfolio <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <Services />
+
+    <section class="approach section-pad" id="approach">
+      <div class="container">
+        <div class="approach-heading">
+          <p class="eyebrow">A CLEAR WAY TO START</p>
+          <h2>Let's discuss your requirements.</h2>
+          <p>
+            Share the service you are looking for and the details of your requirement.
+          </p>
+        </div>
+
+        <div class="approach-strip">
+          <div>
+            <span>01</span>
+            <strong>Choose a service</strong>
+          </div>
+
+          <div>
+            <span>02</span>
+            <strong>Share your requirement</strong>
+          </div>
+
+          <div>
+            <span>03</span>
+            <strong>Contact our team</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <EnquiryForm />
+  </main>
+
+  <SiteFooter />
+
+  <div class="floating-actions" aria-label="Quick contact options">
+    <a
+      class="floating-call"
+      href="tel:+919396638499"
+      aria-label="Call Sri Balaji Supplies and Services"
+    >
+      <span class="action-symbol">C</span>
+      <span>Call</span>
+    </a>
+
+    <a
+      class="floating-whatsapp"
+      href="https://wa.me/919396638499?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp Sri Balaji Supplies and Services"
+    >
+      <span class="action-symbol">W</span>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</MainLayout>
+
+<style>
+  :global(:root) {
+    --navy: #101f32;
+    --navy-2: #1c3045;
+    --gold: #c6a46a;
+    --ivory: #f5f3ee;
+    --ink: #17283a;
+    --muted: #687789;
+    --line: #e2e5e8;
+  }
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  :global(body) {
+    margin: 0;
+    color: var(--ink);
+    font-family: Inter, Arial, sans-serif;
+  }
+
+  :global(a) {
+    text-decoration: none;
+  }
+
+  :global(button),
+  :global(input),
+  :global(select),
+  :global(textarea) {
+    font: inherit;
+  }
+
+  :global(.container) {
+    width: min(1200px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  /* HERO SECTION */
+
+  .hero {
+    min-height: 690px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--navy);
+    color: white;
+  }
+
+  .hero-image-grid {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1.65fr 0.8fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+    opacity: 1;
+  }
+
+  .hero-image {
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Main hero image */
+  .hero-image-main {
+    grid-row: 1 / 3;
+    background-image: url("/images/hero/hero-main.jpg");
+    background-position: center 48%;
+  }
+
+  /* Top-right fabrication image */
+  .hero-image-fabrication {
+    background-image: url("/images/hero/hero-fabrication.jpg");
+    background-position: center 45%;
+  }
+
+  /* Bottom-right HVAC / engineering image */
+  .hero-image-facility {
+    background-image: url("/images/hero/hero-engineers.jpg");
+    background-position: center 48%;
+  }
+
+  .hero-shade {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(9, 22, 37, 0.94) 0%,
+        rgba(9, 22, 37, 0.86) 36%,
+        rgba(9, 22, 37, 0.48) 62%,
+        rgba(9, 22, 37, 0.18) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(9, 22, 37, 0.4),
+        transparent 45%
+      );
+  }
+
+  .hero-content {
+    padding-block: 120px 105px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-kicker,
+  .eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+  }
+
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .kicker-line {
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    margin: 26px 0 17px;
+    max-width: 780px;
+    font-size: clamp(54px, 7.4vw, 94px);
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+    text-transform: uppercase;
+    font-weight: 750;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero-tagline {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+  }
+
+  .hero-description {
+    color: #d0d8df;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 49px;
+    padding: 0 19px;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    font-weight: 800;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+  }
+
+  .button-gold {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .button-gold:hover {
+    background: #d7b983;
+  }
+
+  .button-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: white;
+  }
+
+  .button-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-location {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #c1cbd4;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    margin-top: 66px;
+  }
+
+  .hero-location-rule {
+    width: 44px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    right: max(24px, calc((100vw - 1200px) / 2));
+    bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dce2e7;
+    font-size: 8px;
+    letter-spacing: 1.6px;
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    height: 48px;
+    width: 1px;
+    background: var(--gold);
+  }
+
+  /* INTRO SECTION */
+
+  .section-pad {
+    padding-block: 100px;
+  }
+
+  .intro {
+    background: var(--ivory);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .intro h2,
+  .approach h2 {
+    color: var(--navy);
+    font-size: clamp(34px, 4.2vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    margin: 18px 0 0;
+    max-width: 600px;
+  }
+
+  .intro-copy p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 15px;
+  }
+
+  .text-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #9b783f;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .text-link span {
+    margin-left: 7px;
+  }
+
+  /* APPROACH SECTION */
+
+  .approach {
+    background: white;
+  }
+
+  .approach-heading {
+    max-width: 680px;
+  }
+
+  .approach h2 {
+    margin-bottom: 14px;
+  }
+
+  .approach-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .approach-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    margin-top: 42px;
+  }
+
+  .approach-strip > div {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    padding: 23px 20px 0 0;
+  }
+
+  .approach-strip span {
+    color: #a47f46;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .approach-strip strong {
+    color: var(--navy);
+    font-size: 13px;
+  }
+
+  /* FLOATING CONTACT BUTTONS */
+
+  .floating-actions {
+    position: fixed;
+    z-index: 80;
+    right: 22px;
+    bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .floating-actions a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 132px;
+    padding: 10px 15px 10px 10px;
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 8px 24px rgba(10, 25, 40, 0.2);
+    font-size: 11px;
+    font-weight: 700;
+    transition: transform 0.2s;
+  }
+
+  .floating-actions a:hover {
+    transform: translateX(-4px);
+  }
+
+  .floating-actions .floating-whatsapp {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .action-symbol {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid currentColor;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  /* TABLET AND MOBILE */
+
+  @media (max-width: 760px) {
+    .hero {
+      min-height: 650px;
+    }
+
+    .hero-image-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+    }
+
+    .hero-image-side {
+      display: none;
+    }
+
+    .hero-shade {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(9, 22, 37, 0.91),
+          rgba(9, 22, 37, 0.68)
+        ),
+        linear-gradient(
+          0deg,
+          rgba(9, 22, 37, 0.4),
+          transparent
+        );
+    }
+
+    .hero-content {
+      padding-block: 95px 75px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 12vw, 72px);
+    }
+
+    .hero-scroll {
+      display: none;
+    }
+
+    .intro-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .section-pad {
+      padding-block: 70px;
+    }
+
+    .approach-strip {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .approach-strip > div {
+      border-bottom: 1px solid var(--line);
+      padding: 17px 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    :global(.container) {
+      width: calc(100% - 34px);
+    }
+
+    .hero {
+      min-height: 620px;
+    }
+
+    .hero-kicker {
+      font-size: 8px;
+      letter-spacing: 1.3px;
+    }
+
+    .hero h1 {
+      font-size: 47px;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .hero-description {
+      font-size: 13px;
+    }
+
+    .hero-location {
+      font-size: 7px;
+      gap: 8px;
+      margin-top: 48px;
+    }
+
+    .hero-location-rule {
+      width: 22px;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .floating-actions {
+      right: 10px;
+      bottom: 12px;
+    }
+
+    .floating-actions a {
+      min-width: 115px;
+      padding: 8px 10px;
+    }
+  }
+
+  /* SUBTLE ENTRANCE ANIMATION */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-content > * {
+      animation: rise-in 0.65s ease both;
+    }
+
+    .hero-content > *:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .hero-content > *:nth-child(3) {
+      animation-delay: 0.14s;
+    }
+
+    .hero-content > *:nth-child(4) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+</style>

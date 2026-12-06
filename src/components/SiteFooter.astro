@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" class="brand">
+        <span class="brand-mark">SB</span>
+        <span class="brand-copy"><strong>SRI BALAJI</strong><small>SUPPLIES &amp; SERVICES</small></span>
+      </a>
+      <p>Your Trusted Partner in Engineering &amp; Facility Services.</p>
+      <span class="footer-location">HYDERABAD, TELANGANA, INDIA</span>
+    </div>
+    <div class="footer-links">
+      <h3>EXPLORE</h3>
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/#approach">Our Approach</a>
+      <a href="/#enquiry">Send an Enquiry</a>
+    </div>
+    <div class="footer-contact">
+      <h3>CONTACT</h3>
+      <a href="tel:+919396638499">+91 93966 38499</a>
+      <a href="mailto:Balajiarja3@gmail.com">Balajiarja3@gmail.com</a>
+      <p>4-2/81/PH/G-11, Aditya Gardens, Pragathi Nagar Road, Pragathi Nagar, Hyderabad, Medchal Malkajgiri, Telangana – 500090</p>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>© {new Date().getFullYear()} SRI BALAJI SUPPLIES &amp; SERVICES</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </div>
+</footer>
+<style>
+  .site-footer { background:#0a1726; color:white; padding:58px max(24px,calc((100vw - 1200px)/2)) 0; }
+  .footer-main { display:grid; grid-template-columns:1.4fr .7fr 1fr; gap:65px; padding-bottom:48px; }
+  .brand { display:flex; align-items:center; gap:13px; color:white; }
+  .brand-mark { position:relative; display:grid; place-items:center; width:46px; height:46px; border:1px solid #c6a46a; background:#c6a46a; color:#101f32; font-size:19px; font-weight:800; }
+  .brand-mark::after { content:""; position:absolute; right:7px; bottom:7px; left:7px; border-bottom:1px solid #101f32; }
+  .brand-copy { display:flex; flex-direction:column; gap:0; line-height:1; }
+  .brand-copy strong { padding-bottom:4px; border-bottom:1px solid #c6a46a; font-size:16px; letter-spacing:3.2px; line-height:1.2; }
+  .brand-copy small { padding-top:4px; font-size:8px; letter-spacing:1.8px; font-weight:700; line-height:1.2; }
+  .footer-brand p { color:#c2cbd4; font-size:12px; line-height:1.8; margin:20px 0; }
+  .footer-location { color:#c6a46a; font-size:9px; letter-spacing:1.5px; }
+  .footer-links,.footer-contact { display:flex; flex-direction:column; align-items:flex-start; gap:13px; }
+  .footer-links h3,.footer-contact h3 { color:#c6a46a; font-size:10px; letter-spacing:1.5px; margin:0 0 7px; }
+  .footer-links a,.footer-contact a,.footer-contact p { color:#c2cbd4; font-size:11px; line-height:1.8; margin:0; }
+  .footer-contact p { max-width:330px; }
+  .footer-legal { border-top:1px solid #344456; min-height:64px; display:flex; justify-content:space-between; align-items:center; color:#8f9dab; font-size:9px; letter-spacing:1px; }
+  @media(max-width:700px) { .site-footer {padding:48px 20px 0;} .footer-main {grid-template-columns:1fr; gap:34px;} .footer-legal {align-items:flex-start; justify-content:center; flex-direction:column; gap:9px; padding:18px 0;} }
+</style>
